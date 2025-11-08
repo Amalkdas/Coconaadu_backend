@@ -66,7 +66,7 @@ const httpserver = http.createServer(server)
 //io is the socket server using the http server that can handle both the http request as well as chat
 const io = new Server( httpserver , {
     cors:{
-        origin : 'https://coconaadu-backend.onrender.com',
+        origin : 'http://localhost:5173',
         methods:['GET','POST']
     }
 })
