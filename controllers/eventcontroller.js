@@ -177,8 +177,8 @@ const session = await stripe.checkout.sessions.create({
 
   ],
   customer_email:email,
-  success_url: `http://localhost:5173/paymentsuccess`,
-  cancel_url: `http://localhost:5173/paymenterror`,
+  success_url: `https://coconaadu-backend.onrender.com/paymentsuccess`,
+  cancel_url: `https://coconaadu-backend.onrender.com/paymenterror`,
    metadata:{
 
              location: specevent.location,
