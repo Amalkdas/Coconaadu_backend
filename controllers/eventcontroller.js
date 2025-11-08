@@ -146,7 +146,7 @@ console.log("Type of eventid:", typeof eventid);
 
   try{
 
-   const serverurl = 'http://localhost:4000' 
+ 
 
  
 
@@ -177,8 +177,8 @@ const session = await stripe.checkout.sessions.create({
 
   ],
   customer_email:email,
-  success_url: `https://coconaadu-backend.onrender.com/paymentsuccess`,
-  cancel_url: `https://coconaadu-backend.onrender.com/paymenterror`,
+  success_url: `https://coconaadu-frontend.vercel.app/paymentsuccess`,
+  cancel_url: `https://coconaadu-frontend.vercel.app/paymenterror`,
    metadata:{
 
              location: specevent.location,
