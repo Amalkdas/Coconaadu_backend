@@ -448,7 +448,7 @@ exports.geteventcategorycontroller= async(req,res)=>{
 //groups the events with same category and give sthe counts of events having same category
 //id is the groupin key
 //groups into a each categry fo its won , like food , service and takes the count of each group
-      { $group : { _id : "$category" , count : { $sum : 1}}},{$sort : { count : 1}}
+      { $group : { _id :  {$toLower: "$category" } , count : { $sum : 1}}},{$sort : { count : 1}}
       // and givesthe catgories i the descending format
 
 
