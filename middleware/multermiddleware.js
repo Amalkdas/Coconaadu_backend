@@ -7,7 +7,9 @@ const storage = multer.diskStorage({
         callback(null,"./imguploadfile")
     },
     filename:(req,file,callback)=>{
+        //call back - process completed
         callback(null,`Image - ${file.originalname}`)
+        // null - no error occurred
     }
 })
 

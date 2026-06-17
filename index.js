@@ -41,7 +41,11 @@ const multerconfig = require('./middleware/multermiddleware')
 require('./connection')
 
 //cross origin resource sharing
-server.use(cors())
+server.use(cors({
+    origin: ['http://localhost:5174', 'https://coconaadu-frontend.vercel.app'],
+    credentials: true
+
+}))
 //parses incoming requests
 server.use(express.json())
 //use routes
@@ -66,7 +70,7 @@ const httpserver = http.createServer(server)
 //io is the socket server using the http server that can handle both the http request as well as chat
 const io = new Server( httpserver , {
     cors:{
-        origin : 'https://coconaadu-frontend.vercel.app',
+        origin : [ 'https://coconaadu-frontend.vercel.app' , 'http://localhost:5174'],
         methods:['GET','POST']
     }
 })
@@ -84,11 +88,11 @@ io.on('connection',(socket)=>{
             console.log(` User ${socket.id} already in room ${eventid}. Skipping join.`);
         }
         
-        // 2. FETCH HISTORY FROM MONGODB
+        // 2. fetch histiry
         // Ensure 'chat' is the correct Mongoose model
         const messages = await chat.find({ eventid }).sort({ timestamp: 1 });
         
-        // 3. Emit History to the Joining User
+        // 3. emit the history to the user
     //    onlu use socket.emit to send to specific user
         socket.emit('load_messages', messages);
       

@@ -60,6 +60,8 @@ exports.registercontroller = async (req, res) => {
 //login
 exports.logincontroller = async (req, res) => {
   const { email, password } = req.body;
+  console.log("recieved");
+  
   try {
     const existinguser = await users.findOne({ email });
 
